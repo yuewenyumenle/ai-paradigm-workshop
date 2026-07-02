@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AI学习范式转型 · 完整交付文档</title>
+<style>
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    background:#0F0F1A; color:#D0D0D8; font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;
+    font-size:16px; line-height:1.8; max-width:960px; margin:0 auto; padding:20px 24px 60px;
+}
+h1 { font-size:2rem; color:#FF6B4A; margin:32px 0 16px; padding-bottom:8px; border-bottom:2px solid rgba(255,107,74,0.3); }
+h2 { font-size:1.5rem; color:#E8A838; margin:28px 0 12px; }
+h3 { font-size:1.2rem; color:#C8C8D0; margin:20px 0 10px; }
+h4 { font-size:1.05rem; color:#B0B0B8; margin:16px 0 8px; }
+p { margin:10px 0; }
+a { color:#FF6B4A; text-decoration:none; }
+a:hover { text-decoration:underline; }
+strong { color:#E8A838; font-weight:600; }
+blockquote {
+    border-left:4px solid #E8A838; background:rgba(232,168,56,0.06);
+    margin:16px 0; padding:12px 20px; border-radius:0 6px 6px 0;
+    font-style:italic; color:#C8C8D0;
+}
+blockquote p { margin:4px 0; }
+code {
+    background:rgba(255,107,74,0.12); color:#FF6B4A; padding:2px 6px;
+    border-radius:3px; font-size:0.9em; font-family:"Cascadia Code","Fira Code",Consolas,monospace;
+}
+pre {
+    background:#1A1A2E; border:1px solid rgba(255,107,74,0.2); border-radius:6px;
+    padding:16px; overflow-x:auto; margin:12px 0; font-size:0.9em;
+}
+pre code { background:none; color:#C8C8D0; padding:0; }
+table {
+    width:100%; border-collapse:collapse; margin:16px 0; font-size:0.95em;
+}
+th {
+    background:rgba(255,107,74,0.15); color:#E8A838; padding:10px 14px;
+    text-align:left; font-weight:600; border-bottom:2px solid rgba(255,107,74,0.3);
+}
+td {
+    padding:10px 14px; border-bottom:1px solid rgba(255,255,255,0.06);
+}
+tr:hover td { background:rgba(255,107,74,0.04); }
+ul, ol { margin:8px 0 8px 24px; }
+li { margin:4px 0; }
+hr { border:none; border-top:1px solid rgba(255,255,255,0.1); margin:32px 0; }
+
+/* Nav */
+.navbar {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(15,15,26,0.95); backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,107,74,0.2); padding:12px 24px;
+    display:flex; align-items:center; gap:24px; flex-wrap:wrap;
+}
+.navbar .title { color:#FF6B4A; font-weight:700; font-size:1.05rem; white-space:nowrap; }
+.navbar a { color:#C8C8D0; font-size:0.9rem; white-space:nowrap; }
+.navbar a:hover { color:#FF6B4A; text-decoration:none; }
+.navbar-spacer { height:56px; }
+
+/* Breadcrumb */
+.breadcrumb {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(15,15,26,0.95); backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,107,74,0.2); padding:12px 24px;
+    display:flex; align-items:center; gap:8px;
+}
+.breadcrumb a { color:#C8C8D0; font-size:0.9rem; }
+.breadcrumb a:hover { color:#FF6B4A; text-decoration:none; }
+.breadcrumb span { color:#E8A838; font-size:0.9rem; font-weight:600; }
+
+/* Card grid for principles */
+.card-grid {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(420px,1fr));
+    gap:20px; margin:20px 0;
+}
+.card {
+    background:#1A1A2E; border:1px solid rgba(255,107,74,0.15);
+    border-radius:8px; padding:20px;
+}
+.card h3 { color:#FF6B4A; margin-top:0; }
+.card blockquote { margin:12px 0; }
+
+/* Form style for templates */
+.form-field {
+    background:#1A1A2E; border:1px dashed rgba(232,168,56,0.3);
+    border-radius:4px; padding:12px 16px; margin:12px 0; min-height:40px;
+    color:#808088;
+}
+
+/* Back link */
+.back-link {
+    display:inline-block; margin:20px 0; color:#FF6B4A;
+    padding:8px 16px; border:1px solid rgba(255,107,74,0.3);
+    border-radius:4px; font-size:0.9rem;
+}
+.back-link:hover { background:rgba(255,107,74,0.1); text-decoration:none; }
+.bottom-back { text-align:center; margin-top:40px; }
+
+/* Print */
+@media print {
+    .navbar, .breadcrumb, .back-link, .bottom-back { display:none !important; }
+    .navbar-spacer { height:0 !important; }
+    body { background:#fff; color:#000; font-size:12pt; max-width:100%; }
+    h1 { color:#222; border-bottom-color:#666; }
+    h2 { color:#444; }
+    blockquote { border-left-color:#888; background:#f5f5f5; color:#333; }
+    table { border:1px solid #ccc; }
+    th { background:#eee; color:#222; }
+    .card { border:1px solid #ccc; background:#fafafa; }
+    .card h3 { color:#222; }
+}
+
+/* Responsive */
+@media (max-width:768px) {
+    body { padding:12px 16px 40px; font-size:15px; }
+    .card-grid { grid-template-columns:1fr; }
+    .navbar { gap:12px; padding:10px 16px; }
+}
+
+</style>
+</head>
+<body>
+<div class="navbar">
+    <span class="title">AI学习范式转型 · 完整交付文档</span>
+    <a href="index.html">主页</a>
+    <a href="workshop-plan.html">工作坊方案</a>
+    <a href="six-principles-cards.html">六理念卡片</a>
+    <a href="three-questions-template.html">三问模板</a>
+    <a href="self-check-form.html">自检表</a>
+</div>
+<div class="navbar-spacer"></div>
+<h1>AI学习范式转型 · 完整交付文档</h1>
+<p><strong>主题</strong>：从"学AI"到"用AI交付"——一人公司/独立工作者的AI范式转型</p>
+<p><strong>版本</strong>：v1.0</p>
+<p><strong>日期</strong>：2026年7月</p>
+<p><strong>用途</strong>：客户/学员交付</p>
+<hr>
+<h2>目录</h2>
+<ul>
+<li><a href="#第一部分项目起源">第一部分：项目起源</a></li>
+<li><a href="#第二部分六理念框架">第二部分：六理念框架</a></li>
+<li><a href="#第三部分六理念目标节点">第三部分：六理念→目标→节点</a></li>
+<li><a href="#第四部分落地工具包">第四部分：落地工具包</a></li>
+<li><a href="#第五部分产品化设想">第五部分：产品化设想</a></li>
+<li><a href="#第六部分一天工作坊方案">第六部分：一天工作坊方案</a></li>
+<li><a href="#第七部分附录">第七部分：附录</a></li>
+</ul>
+<hr>
+<h2>第一部分：项目起源</h2>
+<h3>1.1 起点：四个模糊念头</h3>
+<p>2026年6月12日早上，项目发起人在Marvis对话框中输入了第一句话：</p>
+<blockquote>"我有四个想法，想探讨一下。"</blockquote>
+<p>这四个想法涉及环境优先、自我中心等方向——当时只是模糊的概念，远未成型。发起人自己也不确定能聊出什么。</p>
+<h3>1.2 核心问题</h3>
+<p>在AI能力指数级增长、信息供给趋于无限的时代背景下，一个根本问题浮现：</p>
+<blockquote><strong>AI时代"一人公司"应该"怎么学"？</strong></blockquote>
+<p>传统的"先学后用"模式正在失效——花三个月学完一门AI课程，发现工具已经迭代了三版。学习的速度永远追不上工具迭代的速度。范式正在发生根本性转换：从"学习-储备-应用"到"交付-追问-沉淀"。</p>
+<h3>1.3 根本矛盾</h3>
+<table>
+<tr>
+<th>维度</th>
+<th>现状</th>
+<th>结果</th>
+</tr>
+<tr>
+<td><strong>内容供给</strong></td>
+<td>AI + 自媒体使信息生产边际成本趋零</td>
+<td>无限供给</td>
+</tr>
+<tr>
+<td><strong>个体判断力</strong></td>
+<td>未经训练的筛选/决策能力</td>
+<td>绝对稀缺</td>
+</tr>
+</table>
+<blockquote>内容无限供给 vs 个体判断力绝对稀缺——这是AI时代一人公司面临的核心结构性矛盾。</blockquote>
+<p>解决之道不在于"学更多"，而在于建立一套判断力训练系统，让每一次交付都成为判断力的沉淀。</p>
+<h3>1.4 构建过程：AI追问下的四次迭代</h3>
+<p>整个框架不是"设计"出来的，而是与AI对话追问中"跑"出来的：</p>
+<table>
+<tr>
+<th>迭代轮次</th>
+<th>AI追问</th>
+<th>发起人回应</th>
+<th>产出</th>
+</tr>
+<tr>
+<td>第一轮</td>
+<td>"你这四个想法之间的逻辑关系是什么？"</td>
+<td>画出了理念间的递进关系</td>
+<td>初版六理念草图</td>
+</tr>
+<tr>
+<td>第二轮</td>
+<td>"框架有没有结构性缺口？哪些场景覆盖不到？"</td>
+<td>补充了理念5（客户成交）和理念6（判断力沉淀）</td>
+<td>六理念完整版</td>
+</tr>
+<tr>
+<td>第三轮</td>
+<td>"判断力怎么沉淀？有没有可操作的路径？"</td>
+<td>确定了"先B（行为改变）后A（认知升级）"的路径</td>
+<td>目标-节点体系</td>
+</tr>
+<tr>
+<td>第四轮</td>
+<td>"这套东西怎么验证？最小可行产品是什么？"</td>
+<td>设计了一天工作坊作为MVP</td>
+<td>工作坊方案 + 13份产出物</td>
+</tr>
+</table>
+<p>四个小时后，一个模糊的念头变成了13份可执行文档。</p>
+<blockquote><strong>核心洞察</strong>：AI没替人思考。它追问，人判断，它归档。最值钱的不是那13份文件——是这四小时里做出的每一个判断。</blockquote>
+<hr>
+<h2>第二部分：六理念框架</h2>
+<p>六理念构成一个递进闭环：<strong>输入（环境+自我）→ 加工（闭环+点到为止）→ 输出（客户成交+判断力沉淀）</strong>。</p>
+<hr>
+<h3>理念1 · 环境优先</h3>
+<blockquote><strong>选圈不选课——追标杆的人会被范式转换清空。</strong></blockquote>
+<p><strong>核心观点</strong>：AI时代的学习已经从"课程消费"转向"环境嵌入"。课程优先会丧失主体性，学习得再好也只能是第二梯队。真正的护城河不是你学了多少，而是你浸泡在什么信息环境里——环境决定了你每天接触到的问题质量。</p>
+<p><strong>反例/边界</strong>：花三个月学完一门AI课，发现工具已经迭代了三版。课程是静态的，环境是动态的。课程给你答案，环境给你问题——而问题比答案值钱。</p>
+<p><strong>选圈三标准</strong>：</p>
+<table>
+<tr>
+<th>标准</th>
+<th>含义</th>
+<th>反例</th>
+</tr>
+<tr>
+<td>看产出不看言论</td>
+<td>圈子里的人在交付什么、成果是什么</td>
+<td>天天讨论但没人晒交付的群</td>
+</tr>
+<tr>
+<td>看迭代不看粉丝量</td>
+<td>圈主/成员是否在持续更新自己的认知和产出</td>
+<td>粉丝多但内容三年不变的博主</td>
+</tr>
+<tr>
+<td>看客户不看向上社交</td>
+<td>圈子是否以客户反馈为校准依据</td>
+<td>热衷混圈子但从不提客户的社群</td>
+</tr>
+</table>
+<p><strong>追问</strong>：你现在最常泡的AI圈子是哪个？你上周在这个圈子里看到了什么让你想动手做的事？</p>
+<hr>
+<h3>理念2 · 自我中心</h3>
+<blockquote><strong>经验是脚手架，不是牢笼。</strong></blockquote>
+<p><strong>核心观点</strong>：你的过往经验是你独特的认知资产——但前提是你能区分"本质"和"惯性"。追本质的人问"我为什么要用它"，不会被范式转换清空；追标杆的人问"别人怎么做"，每一次范式转换都在清零。以自我为中心不是封闭，而是以自己的项目为锚点，有选择地吸收外部信息。</p>
+<p><strong>反例/边界</strong>：跟着大佬学了一年，发现自己越来越像大佬——但大佬的定义权在他手上。你不是在建立自己的体系，而是在给别人当注脚。</p>
+<p><strong>核心操作</strong>：</p>
+<ul>
+<li>追本质：我为什么要用它？它解决的是我的什么问题？</li>
+<li>而非追标杆：别人怎么做？行业最佳实践是什么？</li>
+</ul>
+<p><strong>追问</strong>：你现在在学的东西，是你真的需要，还是别人都在学？</p>
+<hr>
+<h3>理念3 · 端到端闭环</h3>
+<blockquote><strong>半吊子的本质是认不清优势，用努力代偿。</strong></blockquote>
+<p><strong>核心观点</strong>：一人公司不需要什么都自己做。真正需要你亲自做的，只有七个环节——这些是你的不可替代性所在。其余一切（内容生成、数据处理、格式排版、信息检索）交给AI或外包。关键在于：你能否诚实识别哪些环节"非你不可"，哪些环节"你只是在用努力代偿判断力的缺失"。</p>
+<p><strong>七个自控环节</strong>：</p>
+<table>
+<tr>
+<th>环节</th>
+<th>含义</th>
+<th>是否可外包</th>
+</tr>
+<tr>
+<td>决策</td>
+<td>方向选择、资源分配</td>
+<td>❌ 不可外包</td>
+</tr>
+<tr>
+<td>链接客户</td>
+<td>获客、关系建立、信任构建</td>
+<td>❌ 不可外包</td>
+</tr>
+<tr>
+<td>情感支持</td>
+<td>客户情绪管理、期望对齐</td>
+<td>❌ 不可外包</td>
+</tr>
+<tr>
+<td>价值定义</td>
+<td>产品/服务的核心价值主张</td>
+<td>❌ 不可外包</td>
+</tr>
+<tr>
+<td>质量标准</td>
+<td>什么是"好"、什么是"够"</td>
+<td>❌ 不可外包</td>
+</tr>
+<tr>
+<td>风险兜底</td>
+<td>出问题谁负责、怎么补救</td>
+<td>❌ 不可外包</td>
+</tr>
+<tr>
+<td>方向校准</td>
+<td>根据反馈调整路线</td>
+<td>❌ 不可外包</td>
+</tr>
+</table>
+<blockquote><strong>其余一切交给AI。</strong>——内容生成、数据处理、格式排版、信息检索、代码编写、翻译校对……</blockquote>
+<p><strong>追问</strong>：你项目里最不想做但又不得不做的是哪步？——那步很可能就是你的"伪自控环节"。</p>
+<hr>
+<h3>理念4 · 点到为止</h3>
+<blockquote><strong>传统手工艺者有自己的价值，但错过了整个工业革命。</strong></blockquote>
+<p><strong>核心观点</strong>：在学习上，追求"完全掌握再动手"是工业时代之前的思维。AI时代的新规则是：<strong>执行可以点到为止，判断必须每次更新。</strong>工具层的东西（某个AI工具怎么用、某个框架的语法）知道即可，需要时调用；判断层的东西（元认知、批判性思维、逻辑能力、情绪情感）必须持续深耕——这四个领域不会被AI替代，反而会因为AI的普及而更加稀缺。</p>
+<p><strong>四个不能止的领域</strong>：</p>
+<table>
+<tr>
+<th>领域</th>
+<th>为什么不能止</th>
+<th>训练方式</th>
+</tr>
+<tr>
+<td>元认知</td>
+<td>知道自己知道什么、不知道什么，是判断力的基础</td>
+<td>每次交付后追问"我哪里判断对了"</td>
+</tr>
+<tr>
+<td>批判性思维</td>
+<td>AI输出需要人来审、来判断是否合理</td>
+<td>审+改AI输出，而不是直接复制</td>
+</tr>
+<tr>
+<td>逻辑能力</td>
+<td>复杂决策需要逻辑链条，AI擅长信息不擅长决策</td>
+<td>自己画决策树，AI只做信息填充</td>
+</tr>
+<tr>
+<td>情绪情感</td>
+<td>客户信任、团队凝聚、意义感，AI永远做不到</td>
+<td>有意保留人与人之间的互动环节</td>
+</tr>
+</table>
+<p><strong>追问</strong>：你最近学到"知道就行"的东西是什么？你在哪个领域追求"学透才动手"——那可能正是你的瓶颈。</p>
+<hr>
+<h3>理念5 · 客户成交</h3>
+<blockquote><strong>你明明是个卖披萨的，却被当成卖煎饼的。</strong></blockquote>
+<p><strong>核心观点</strong>：一人公司唯一有效的反馈是客户是否买单。粉丝量、同行认可、圈子里的口碑——这些不是反馈，是噪音。更危险的是：你可能会因为迎合非目标客户的反馈，把自己的"披萨"改成"煎饼"，最终失去了最该服务的那群人。</p>
+<p><strong>核心规则</strong>：</p>
+<ul>
+<li>唯一有效反馈 = 客户成交</li>
+<li>粉丝量不是反馈，是噪音</li>
+<li>同行认可不是反馈，是噪音</li>
+<li>放弃煎饼客户，找到披萨客户——把你的产品卖给真正需要它的人</li>
+</ul>
+<p><strong>追问</strong>：你上次成交是什么时候？如果不是最近——你的披萨是不是已经被改成了煎饼？</p>
+<hr>
+<h3>理念6 · 判断力沉淀</h3>
+<blockquote><strong>垃圾进垃圾出，不做沉淀一年后还是垃圾。</strong></blockquote>
+<p><strong>核心观点</strong>：这是六理念的收口。每次交付完成后，如果不做结构化反思，经验就是散的——今天做了十个判断，三个月后一个都记不住。判断力沉淀是把每一次交付变成一次"判断力训练"，通过固定模板（交付复盘三问）反复练习，让判断从直觉变成肌肉记忆。</p>
+<p><strong>交付复盘三问</strong>：</p>
+<pre><code>1. 我做的最重要的判断是什么？  ← 识别关键决策点
+2. 重做一次我会改什么？        ← 校准判断偏差
+3. 和上次有关系吗？            ← 建立判断力成长轨迹</code></pre>
+<p><strong>核心规则</strong>：连续填30次后，你会有一叠判断卡片——那就是你的不可替代性。</p>
+<p><strong>追问</strong>：你上次做完一件事后，停下来想过"我哪里判断对了"吗？</p>
+<hr>
+<h3>六理念总览卡</h3>
+<table>
+<tr>
+<th>理念</th>
+<th>金句</th>
+<th>核心命题</th>
+</tr>
+<tr>
+<td>1 环境优先</td>
+<td>选圈不选课——追标杆的人会被范式转换清空</td>
+<td>你在什么信息环境里？</td>
+</tr>
+<tr>
+<td>2 自我中心</td>
+<td>经验是脚手架，不是牢笼</td>
+<td>你追本质还是追标杆？</td>
+</tr>
+<tr>
+<td>3 端到端闭环</td>
+<td>半吊子的本质是认不清优势，用努力代偿</td>
+<td>哪些环节非你不可？</td>
+</tr>
+<tr>
+<td>4 点到为止</td>
+<td>传统手工艺者错过了整个工业革命</td>
+<td>执行哪些该止，判断哪些不能止？</td>
+</tr>
+<tr>
+<td>5 客户成交</td>
+<td>你明明是个卖披萨的，却被当成卖煎饼的</td>
+<td>你的反馈是成交还是噪音？</td>
+</tr>
+<tr>
+<td>6 判断力沉淀</td>
+<td>垃圾进垃圾出，不做沉淀一年后还是垃圾</td>
+<td>你上次做完后反思了什么？</td>
+</tr>
+</table>
+<hr>
+<h2>第三部分：六理念→目标→节点</h2>
+<h3>3.1 6个月核心目标</h3>
+<table>
+<tr>
+<th>优先级</th>
+<th>目标</th>
+<th>衡量标准</th>
+<th>对应理念</th>
+</tr>
+<tr>
+<td><strong>P0</strong></td>
+<td>建立稳定的AI辅助交付节奏</td>
+<td>每周至少1次完整的"AI辅助→交付→三问复盘"闭环</td>
+<td>理念3、6</td>
+</tr>
+<tr>
+<td><strong>P0</strong></td>
+<td>形成判断力沉淀习惯</td>
+<td>连续12周完成交付复盘三问，积累至少12条判断记录</td>
+<td>理念6</td>
+</tr>
+<tr>
+<td><strong>P1</strong></td>
+<td>识别并放弃至少1个"伪自控环节"</td>
+<td>将非核心环节交给AI或外包，释放每周3小时以上</td>
+<td>理念3</td>
+</tr>
+<tr>
+<td><strong>P1</strong></td>
+<td>找到至少3个"披萨客户"</td>
+<td>成交客户中，至少3个明确认可你的核心价值而非附带功能</td>
+<td>理念5</td>
+</tr>
+<tr>
+<td><strong>P2</strong></td>
+<td>从"课程消费者"转向"环境嵌入者"</td>
+<td>退掉至少2门未完成的课程，加入至少1个以交付为导向的圈子</td>
+<td>理念1</td>
+</tr>
+</table>
+<h3>3.2 关键时间线</h3>
+<table>
+<tr>
+<th>阶段</th>
+<th>时间</th>
+<th>关键动作</th>
+<th>里程碑</th>
+</tr>
+<tr>
+<td><strong>启动期</strong></td>
+<td>第1-5天</td>
+<td>完成第一次AI辅助交付 + 第一条三问</td>
+<td>跑通闭环</td>
+</tr>
+<tr>
+<td><strong>磨合期</strong></td>
+<td>第6-16天</td>
+<td>每周2-3次交付，识别伪自控环节，开始外包</td>
+<td>释放3h/周</td>
+</tr>
+<tr>
+<td><strong>稳定期</strong></td>
+<td>第17-42天</td>
+<td>建立交付节奏，积累判断记录，找到披萨客户</td>
+<td>稳定输出</td>
+</tr>
+</table>
+<h3>3.3 先B后A路径</h3>
+<blockquote>行为改变（Behavior）→ 认知升级（Awareness），而不是反过来。</blockquote>
+<p>传统学习路径：先学理论 → 再找机会应用 → 可能永远等不到那个机会。</p>
+<p>本系统路径：先动手交付 → 通过三问反思提取认知 → 认知反过来优化下次交付。</p>
+<table>
+<tr>
+<th>对比维度</th>
+<th>传统路径（先A后B）</th>
+<th>本系统（先B后A）</th>
+</tr>
+<tr>
+<td>启动门槛</td>
+<td>高（需要"准备好了"）</td>
+<td>低（有项目就能开始）</td>
+</tr>
+<tr>
+<td>反馈速度</td>
+<td>慢（学完才知道有没有用）</td>
+<td>快（交付完立刻有判断）</td>
+</tr>
+<tr>
+<td>留存率</td>
+<td>低（知识不应用就遗忘）</td>
+<td>高（判断力是肌肉记忆）</td>
+</tr>
+<tr>
+<td>AI时代适配</td>
+<td>差（知识被AI替代）</td>
+<td>好（判断力AI替代不了）</td>
+</tr>
+</table>
+<hr>
+<h2>第四部分：落地工具包</h2>
+<h3>4.1 三方法对比表</h3>
+<p>在用户需求分析环节，推荐使用以下三种方法中的一种：</p>
+<table>
+<tr>
+<th>方法</th>
+<th>来源</th>
+<th>核心框架</th>
+<th>适用场景</th>
+<th>操作方式</th>
+</tr>
+<tr>
+<td>混沌</td>
+<td>混沌学园</td>
+<td>第一性原理 + 组合创新</td>
+<td>商业模式重构、战略方向选择</td>
+<td>拆解到要素，重新组合</td>
+</tr>
+<tr>
+<td>梁宁</td>
+<td>产品思维</td>
+<td>需求三层：功能/情绪/资产</td>
+<td>产品定位、用户洞察</td>
+<td>逐层追问用户真正要什么</td>
+</tr>
+<tr>
+<td>一堂</td>
+<td>创业方法论</td>
+<td>关键假设 + 小实验验证</td>
+<td>创业项目验证</td>
+<td>列出假设，设计最小实验</td>
+</tr>
+</table>
+<p><strong>推荐入门</strong>：先用梁宁需求三层模型（最易上手），熟练后引入混沌或一堂方法。</p>
+<h3>4.2 AI追问员机制</h3>
+<blockquote>AI不是老师，AI是追问员。</blockquote>
+<p><strong>核心理念</strong>：在AI时代，最有价值的不是"会提问的人"，而是"愿意被追问的人"。AI追问员的核心功能不是给答案，而是通过追问逼你把自己的模糊认知画清楚。</p>
+<p><strong>提示词模板（AI实操环节使用）</strong>：</p>
+<pre><code>我的项目是：[一句话描述]
+我的目标用户是：[谁]
+我当前最大的卡点是：[什么]
+
+请帮我做三件事：
+1. 用梁宁的需求三层模型（功能需求/情绪需求/资产需求）分析我的项目
+2. 指出我的项目中可能存在的隐含假设（我以为对但可能不对的前提）
+3. 给我3个本周可以验证的小实验建议</code></pre>
+<p><strong>使用规则</strong>：AI输出后必须审+改，不能直接复制。审改时间不少于AI生成时间。</p>
+<h3>4.3 失败处理SOP</h3>
+<p>当一次交付不理想时，按以下流程处理，不跳过任何步骤：</p>
+<pre><code>步骤1：归档（2分钟）
+→ 把这次交付的所有材料放进一个文件夹，命名为"YYYY-MM-DD_项目名_失败"
+
+步骤2：三问（3分钟）
+→ 正常填写交付复盘三问。失败的三问比成功的三问更有价值。
+
+步骤3：提取一条规则（2分钟）
+→ 从今天的失败中提炼一句话规则，例如："以后先找客户聊再动手"。
+
+步骤4：决定（1分钟）
+→ 这个项目：继续 / 调整方向 / 放弃。
+   "放弃"是一个合法选项——承认"这个我不做了"也是判断力。</code></pre>
+<h3>4.4 触达策略</h3>
+<table>
+<tr>
+<th>阶段</th>
+<th>触达方式</th>
+<th>频率</th>
+<th>内容</th>
+</tr>
+<tr>
+<td>工作坊当天</td>
+<td>建微信群/知识星球</td>
+<td>1次</td>
+<td>群名："AI范式转型·交付群"</td>
+</tr>
+<tr>
+<td>工作坊后第1周</td>
+<td>群内@所有人</td>
+<td>1次</td>
+<td>提醒提交首次交付+三问</td>
+</tr>
+<tr>
+<td>持续运营</td>
+<td>群内追问</td>
+<td>每周</td>
+<td>对晒交付的成员追问三问</td>
+</tr>
+<tr>
+<td>复购触达</td>
+<td>私聊</td>
+<td>6个月后</td>
+<td>邀请重填自检表，对比变化</td>
+</tr>
+</table>
+<p><strong>群规则</strong>：这个群不是讨论AI的，是晒交付的。每周至少晒一次你用AI做的东西。不晒会被追问。</p>
+<p><strong>触达草稿模板</strong>：</p>
+<pre><code>【本周触达】
+今天我做了：
+用了什么AI工具：
+最重要的一个判断：</code></pre>
+<hr>
+<h2>第五部分：产品化设想</h2>
+<h3>5.1 产品需求文档概要</h3>
+<table>
+<tr>
+<th>维度</th>
+<th>定义</th>
+</tr>
+<tr>
+<td><strong>产品名称</strong></td>
+<td>AI学习范式转型（从"学AI"到"用AI交付"）</td>
+</tr>
+<tr>
+<td><strong>目标用户</strong></td>
+<td>一人公司创始人、独立工作者、自由职业者</td>
+</tr>
+<tr>
+<td><strong>用户痛点</strong></td>
+<td>学了大量AI课程但无法转化为生产力；AI工具迭代太快跟不上；一个人做项目缺乏反馈和判断力校准</td>
+</tr>
+<tr>
+<td><strong>核心价值</strong></td>
+<td>建立一套"交付-追问-沉淀"的判断力训练系统，让每次用AI都是一次判断力训练</td>
+</tr>
+<tr>
+<td><strong>差异化</strong></td>
+<td>不教AI工具怎么用（工具会变），教"用AI的思维方式"（判断力不会变）</td>
+</tr>
+<tr>
+<td><strong>产品形态</strong></td>
+<td>一天工作坊（MVP）→ 12周陪跑营（正式产品）→ 长期交付社群</td>
+</tr>
+</table>
+<h3>5.2 12周陪跑营方案（6人制）</h3>
+<table>
+<tr>
+<th>周次</th>
+<th>主题</th>
+<th>核心动作</th>
+<th>产出物</th>
+</tr>
+<tr>
+<td>第1周</td>
+<td>启动：定项目+定目标</td>
+<td>每人确定一个6周内要交付的项目</td>
+<td>项目卡 + 目标声明</td>
+</tr>
+<tr>
+<td>第2周</td>
+<td>环境优先实操</td>
+<td>退课 + 入圈 + 环境审计</td>
+<td>环境审计报告</td>
+</tr>
+<tr>
+<td>第3周</td>
+<td>端到端闭环识别</td>
+<td>列出项目中所有环节，标记自控/外包</td>
+<td>自控环节识别表</td>
+</tr>
+<tr>
+<td>第4周</td>
+<td>第一次交付互审</td>
+<td>完成首次交付，两人互审+追问</td>
+<td>交付物 + 互审记录</td>
+</tr>
+<tr>
+<td>第5周</td>
+<td>点到为止边界</td>
+<td>识别"学太多做太少"的卡点</td>
+<td>边界识别表</td>
+</tr>
+<tr>
+<td>第6周</td>
+<td>客户成交检验</td>
+<td>联系至少1个潜在客户，获取真实反馈</td>
+<td>客户反馈记录</td>
+</tr>
+<tr>
+<td>第7周</td>
+<td>第二次交付互审</td>
+<td>交付物升级版，互审+追问</td>
+<td>交付物v2 + 互审记录</td>
+</tr>
+<tr>
+<td>第8周</td>
+<td>判断力中期盘点</td>
+<td>汇总前7周三问，找规律</td>
+<td>判断力成长报告</td>
+</tr>
+<tr>
+<td>第9周</td>
+<td>自我中心校准</td>
+<td>对照8周前的目标，调整方向</td>
+<td>方向校准声明</td>
+</tr>
+<tr>
+<td>第10周</td>
+<td>第三次交付互审</td>
+<td>交付物最终版，互审+追问</td>
+<td>交付物v3 + 互审记录</td>
+</tr>
+<tr>
+<td>第11周</td>
+<td>终期交付+客户验证</td>
+<td>向真实客户交付并获取反馈</td>
+<td>客户成交记录</td>
+</tr>
+<tr>
+<td>第12周</td>
+<td>结营：六理念重检+出路</td>
+<td>重填自检表，对比首周；规划后续</td>
+<td>终期自检表 + 后续计划</td>
+</tr>
+</table>
+<p><strong>陪跑规则</strong>：</p>
+<ul>
+<li>每周一次线上追问会（1小时）</li>
+<li>每两周一次交付互审（两人组队）</li>
+<li>全程AI追问员辅助（群内AI Bot定期追问三问）</li>
+<li>连续两周无交付 → 退出陪跑</li>
+</ul>
+<hr>
+<h2>第六部分：一天工作坊方案</h2>
+<h3>6.1 基本信息</h3>
+<table>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+<tr>
+<td><strong>主题</strong></td>
+<td>从"学AI"到"用AI交付"——一人公司/独立工作者的AI范式转型</td>
+</tr>
+<tr>
+<td><strong>时长</strong></td>
+<td>1天（9:00-17:30，含午餐）</td>
+</tr>
+<tr>
+<td><strong>人数建议</strong></td>
+<td>8-15人</td>
+</tr>
+<tr>
+<td><strong>核心理念</strong></td>
+<td>不讲课，带人做。入场即交付。</td>
+</tr>
+</table>
+<h3>6.2 设计原则</h3>
+<table>
+<tr>
+<th>原则</th>
+<th>说明</th>
+</tr>
+<tr>
+<td><strong>不讲课</strong></td>
+<td>理论导入不超过总时长20%。每个理念用1张卡片+1个金句讲完，不讲PPT</td>
+</tr>
+<tr>
+<td><strong>带着项目来</strong></td>
+<td>报名时要求每人带1个真实的项目（正在做或想做的），没有项目的不让进</td>
+</tr>
+<tr>
+<td><strong>每段有产出</strong></td>
+<td>上午、下午各产出一个交付物，走的时候每人带走2个AI辅助完成的成果</td>
+</tr>
+<tr>
+<td><strong>追问代替讲授</strong></td>
+<td>你不是老师，你是追问员。学员卡住时追问，不卡时让AI帮他们做</td>
+</tr>
+</table>
+<h3>6.3 全天流程总览</h3>
+<table>
+<tr>
+<th>时间</th>
+<th>模块</th>
+<th>核心动作</th>
+<th>产出物</th>
+<th>PPT页码</th>
+</tr>
+<tr>
+<td>9:00-9:30</td>
+<td>模块1：破冰+项目亮底</td>
+<td>每人30秒说项目和卡点</td>
+<td>墙上贴满项目卡</td>
+<td>第1-2页</td>
+</tr>
+<tr>
+<td>9:30-10:30</td>
+<td>模块2：六理念极简导入</td>
+<td>6张卡片+6个金句+1个自检</td>
+<td>个人六理念自检表</td>
+<td>第4-10页</td>
+</tr>
+<tr>
+<td>10:30-10:45</td>
+<td>茶歇</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>10:45-12:00</td>
+<td>模块3：AI工具实操·第一轮</td>
+<td>用AI做需求分析</td>
+<td>每人一份AI辅助需求分析</td>
+<td>第5页</td>
+</tr>
+<tr>
+<td>12:00-13:30</td>
+<td>午餐</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>13:30-14:00</td>
+<td>模块4：下午激活</td>
+<td>分享上午最佳产出+追问</td>
+<td>-</td>
+<td>第3页回顾</td>
+</tr>
+<tr>
+<td>14:00-15:30</td>
+<td>模块5：手搓项目·主环节</td>
+<td>用AI辅助完成项目核心交付</td>
+<td>每人一份初版交付物</td>
+<td>第14页</td>
+</tr>
+<tr>
+<td>15:30-15:45</td>
+<td>茶歇</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>15:45-16:45</td>
+<td>模块6：交付互审+追问</td>
+<td>两人一组互审交付物+追问</td>
+<td>互审反馈记录</td>
+<td>第13页</td>
+</tr>
+<tr>
+<td>16:45-17:15</td>
+<td>模块7：复盘三问+归档</td>
+<td>每人填三问+一句话归档</td>
+<td>三问记录+归档卡</td>
+<td>第10页</td>
+</tr>
+<tr>
+<td>17:15-17:30</td>
+<td>模块8：收尾+下一步</td>
+<td>发触达草稿+建后续群</td>
+<td>群+触达任务</td>
+<td>第15页</td>
+</tr>
+</table>
+<h3>6.4 各模块详细设计</h3>
+<h4>模块1：破冰+项目亮底（9:00-9:30）</h4>
+<p><strong>目标</strong>：让每个人把自己的项目摆上台面，建立"今天要交付"的紧迫感。</p>
+<p><strong>操作流程</strong>：</p>
+<ol>
+<li>每人发一张A5卡片，写三行：<strong>项目名 / 一句话描述 / 最大卡点</strong>（3分钟）</li>
+<li>轮流30秒亮底（15人×30秒=7.5分钟）</li>
+<li>把卡片贴到墙上，按类型分区（产品/服务/内容/其他）</li>
+<li>引导人说一句话："今天走的时候，每张卡片的卡点至少要被推进一步。"</li>
+</ol>
+<p><strong>你的角色</strong>：主持人，不点评不指导，只控时。</p>
+<hr>
+<h4>模块2：六理念极简导入（9:30-10:30）</h4>
+<p><strong>目标</strong>：用60分钟让所有人理解六理念框架，并完成个人自检。</p>
+<p><strong>Part 1：六理念闪电讲（30分钟）</strong></p>
+<p>每理念5分钟，格式固定：1张卡片（理念名+金句+反例）→ 1个你亲身踩过的坑 → 1个互动追问。</p>
+<table>
+<tr>
+<th>理念</th>
+<th>卡片金句</th>
+<th>你的坑</th>
+<th>追问</th>
+</tr>
+<tr>
+<td>1 环境优先</td>
+<td>"选圈不选课——追标杆的人会被范式转换清空"</td>
+<td>混沌领教的经历</td>
+<td>"你现在最常泡的AI圈子是哪个？"</td>
+</tr>
+<tr>
+<td>2 自我中心</td>
+<td>"经验是脚手架，不是牢笼"</td>
+<td>曾经过度依赖标杆</td>
+<td>"你现在在学的东西，是你真的需要，还是别人都在学？"</td>
+</tr>
+<tr>
+<td>3 端到端闭环</td>
+<td>"半吊子的本质是认不清优势，用努力代偿"</td>
+<td>曾经亲力亲为的坑</td>
+<td>"你项目里最不想做但又不得不做的是哪步？"</td>
+</tr>
+<tr>
+<td>4 点到为止</td>
+<td>"传统手工艺者有自己的价值，但错过了整个工业革命"</td>
+<td>曾经追求学透再动手</td>
+<td>"你最近学到'知道就行'的东西是什么？"</td>
+</tr>
+<tr>
+<td>5 客户成交</td>
+<td>"你明明是个卖披萨的，却被当成卖煎饼的"</td>
+<td>曾经过度迎合客户</td>
+<td>"你上次成交是什么时候？"</td>
+</tr>
+<tr>
+<td>6 判断力沉淀</td>
+<td>"垃圾进垃圾出，不做沉淀一年后还是垃圾"</td>
+<td>曾经交付完就过了</td>
+<td>"你上次做完一件事后，停下来想过'我哪里判断对了'吗？"</td>
+</tr>
+</table>
+<p><strong>Part 2：个人六理念自检（20分钟）</strong></p>
+<p>发放自检表（见附录7.3），每人5分钟填写。填完后找身边一个人交换看，互相追问一个最弱项（10分钟）。</p>
+<p><strong>Part 3：案例展示——我和AI的4小时（10分钟）</strong></p>
+<p>三幕剧结构展示对话过程：</p>
+<table>
+<tr>
+<th>幕</th>
+<th>时长</th>
+<th>展示内容</th>
+<th>讲述要点</th>
+</tr>
+<tr>
+<td><strong>第一幕：起点</strong></td>
+<td>1.5分钟</td>
+<td>第一条消息——"我有四个想法，想探讨一下"</td>
+<td>"当时这四个想法很模糊——什么环境优先、自我中心——我也不知道能聊出什么。"</td>
+</tr>
+<tr>
+<td><strong>第二幕：迭代</strong></td>
+<td>3分钟</td>
+<td>AI指出三个结构性缺口 → 补充理念5/6 → 选"先B后A"路径</td>
+<td>"AI没替我写方案。它在追问：'框架有没有缺口？判断力怎么沉淀？'三个小时，它没给我一个答案，但它问了我不下二十个问题。"</td>
+</tr>
+<tr>
+<td><strong>第三幕：结果</strong></td>
+<td>3分钟</td>
+<td>output文件夹截图——13份文件</td>
+<td>"四个小时后，一个念头变成了13份可执行文档。但最值钱的不是这些文件——最值钱的是我在这四个小时里做的每一个判断。"</td>
+</tr>
+</table>
+<p><strong>收尾金句（2分钟）</strong>：</p>
+<blockquote>"AI没替我思考。它追问，我判断，它归档。这套系统的核心不是我有什么特殊能力，是我愿意被追问——而大多数人只让AI干活，不让AI追问自己。"</blockquote>
+<blockquote>"今天你们也要做同样的事。只是不用四小时，用一天。走的时候，每个人带走两份AI辅助完成的交付物、一条判断力沉淀、和一个会追问你的群。"</blockquote>
+<p><strong>产出物</strong>：每人一张六理念自检表。</p>
+<hr>
+<h4>模块3：AI工具实操·第一轮（10:45-12:00）</h4>
+<p><strong>目标</strong>：每人用AI完成自己项目的需求分析。</p>
+<p><strong>Step 1：示范（10分钟）</strong> — 引导人现场演示：打开AI工具，输入项目背景，让AI做需求三层拆解（功能/情绪/资产），然后你审+改。全程投影。</p>
+<p><strong>Step 2：学员实操（50分钟）</strong> — 每人打开自己常用的AI工具（ChatGPT/Claude/Kimi/豆包），按提示词模板操作。要求：AI输出后必须审+改，不能直接复制。审改时间不少于AI生成时间。</p>
+<p><strong>Step 3：互看互问（15分钟）</strong> — 两人一组，互相看对方的需求分析，追问一个问题。</p>
+<p><strong>你的角色</strong>：巡视，看谁卡住了——不帮做，只追问"你卡在哪一步？"</p>
+<p><strong>产出物</strong>：每人一份AI辅助项目需求分析。</p>
+<hr>
+<h4>模块4：午餐+下午激活（12:00-14:00）</h4>
+<p><strong>下午激活（13:30-14:00）</strong>：</p>
+<ol>
+<li>邀请2-3人分享上午的最佳发现（5分钟/人）</li>
+<li>引导人："上午你们知道了自己项目'该做什么'。下午只有一个任务——做出来。"</li>
+</ol>
+<hr>
+<h4>模块5：手搓项目·主环节（14:00-15:30）</h4>
+<p><strong>目标</strong>：每人用AI辅助，完成项目的一个核心交付物。</p>
+<p><strong>Step 1：定交付目标（10分钟）</strong> — 每人回答三个问题，写在纸上：</p>
+<ul>
+<li>今天下午我要交付什么？（一个具体的东西：文案/方案/框架/工具/页面）</li>
+<li>这个交付物做完了，我会怎么验收？（一句话标准）</li>
+<li>AI能帮我做什么？我必须自己做什么？</li>
+</ul>
+<p><strong>Step 2：动手搓（70分钟）</strong> — 核心规则：</p>
+<ul>
+<li>全程静默工作，不讨论不打断</li>
+<li>AI是你的执行助手，你是判断者</li>
+<li>每20分钟喊一次"暂停，做一次微复盘"：刚才你做了什么判断？AI做对了什么、做错了什么？</li>
+</ul>
+<p><strong>计时节奏</strong>：</p>
+<table>
+<tr>
+<th>时间段</th>
+<th>动作</th>
+</tr>
+<tr>
+<td>0-20分钟</td>
+<td>AI生成初稿</td>
+</tr>
+<tr>
+<td>20分钟处</td>
+<td>微复盘（1分钟，自己记一句话判断）</td>
+</tr>
+<tr>
+<td>20-40分钟</td>
+<td>审+改+迭代</td>
+</tr>
+<tr>
+<td>40分钟处</td>
+<td>微复盘</td>
+</tr>
+<tr>
+<td>40-70分钟</td>
+<td>打磨+准备互审</td>
+</tr>
+</table>
+<p><strong>你的角色</strong>：计时员+微复盘喊停员。巡视时看到有人一直在调AI提示词 → 追问"你现在是在做判断还是在做执行？"</p>
+<p><strong>投影页面</strong>：手搓进行中——大字"AI是执行助手，你是判断者"，底部规则"每20分钟微复盘一次 | 遇到卡点先记录不阻塞 | 交付物是验收标准不是完美标准"</p>
+<p><strong>产出物</strong>：每人一份初版交付物。</p>
+<hr>
+<h4>模块6：交付互审+追问（15:45-16:45）</h4>
+<p><strong>目标</strong>：让每个人获得外部反馈，同时练习"追问"能力。</p>
+<p><strong>Step 1：组队互审（30分钟）</strong> — 两人一组（和上午不同的人），15分钟/人：</p>
+<ul>
+<li>A展示交付物（3分钟）</li>
+<li>B追问（非评判）：“最有把握的是哪一步？最没把握的是哪一步？如果重做，会改什么？” → 交换</li>
+</ul>
+<p><strong>Step 2：全场亮点展示（20分钟）</strong> — 选3-4个交付物投屏展示，全场追问。引导人主追问。</p>
+<p><strong>Step 3：追问能力点评（10分钟）</strong> — 引导人：</p>
+<blockquote>"刚才你们在做的事，就是AI时代最重要的能力——追问。不是给答案，是问对问题。你问的问题质量，决定了你判断力的上限。"</blockquote>
+<hr>
+<h4>模块7：复盘三问+归档（16:45-17:15）</h4>
+<p><strong>目标</strong>：教会所有人"交付复盘三问"，当场完成首次填写。</p>
+<ol>
+<li>发三问模板（投屏+纸质，见附录7.2）</li>
+<li>每人3分钟填写</li>
+<li>每人15秒分享第三问的答案（全场最快分享轮）</li>
+</ol>
+<p><strong>产出物</strong>：每人首条三问记录。</p>
+<hr>
+<h4>模块8：收尾+下一步（17:15-17:30）</h4>
+<ol>
+<li>建群（微信群/知识星球），命名为"AI范式转型·交付群"</li>
+<li>引导人："这个群不是讨论AI的，是晒交付的。每周至少晒一次你用AI做的东西。不晒会被我追问。"</li>
+<li>发触达草稿模板</li>
+<li>最后一句话："今天你们带走的不只是两份文档，是一套系统。回去后第一次交付完成，在群里@我——我会追问你三问。"</li>
+</ol>
+<hr>
+<h3>6.5 物料清单</h3>
+<table>
+<tr>
+<th>物料</th>
+<th>数量</th>
+<th>用途</th>
+</tr>
+<tr>
+<td>A5卡片</td>
+<td>每人3张</td>
+<td>项目卡+自检表+归档卡</td>
+</tr>
+<tr>
+<td>六理念卡片（打印）</td>
+<td>6张</td>
+<td>理论导入视觉辅助</td>
+</tr>
+<tr>
+<td>三问模板（打印）</td>
+<td>每人1张</td>
+<td>复盘环节填写</td>
+</tr>
+<tr>
+<td>六理念自检表（打印）</td>
+<td>每人1张</td>
+<td>模块2自检</td>
+</tr>
+<tr>
+<td>提示词模板（投屏）</td>
+<td>1份</td>
+<td>实操环节参考</td>
+</tr>
+<tr>
+<td>大白板+便利贴</td>
+<td>1套</td>
+<td>项目亮底+分区</td>
+</tr>
+<tr>
+<td>投影仪</td>
+<td>1台</td>
+<td>示范+展示</td>
+</tr>
+<tr>
+<td>计时器</td>
+<td>1个</td>
+<td>手搓环节倒计时</td>
+</tr>
+<tr>
+<td>展示PPT</td>
+<td>1份(15页)</td>
+<td>全天投影</td>
+</tr>
+</table>
+<h3>6.6 风险预案</h3>
+<table>
+<tr>
+<th>风险</th>
+<th>预案</th>
+</tr>
+<tr>
+<td>学员项目差距太大，有人做不完</td>
+<td>手搓环节目标降级——允许只交付一个"方案框架"而非完整交付物</td>
+</tr>
+<tr>
+<td>有人不会用AI工具</td>
+<td>上午实操前先做5分钟"打开AI工具"的集体操作，确保每个人都能上手</td>
+</tr>
+<tr>
+<td>互审变互夸</td>
+<td>互审规则明确：只追问不评判。追问模板：最有把握？最没把握？重做改什么？</td>
+</tr>
+<tr>
+<td>时间超时</td>
+<td>午餐压缩到1小时，下午茶歇砍掉，手搓环节从70分钟压到50分钟</td>
+</tr>
+<tr>
+<td>有人不想分享</td>
+<td>不强迫。追问环节可以只说"过"，但手搓环节必须出交付物</td>
+</tr>
+</table>
+<h3>6.7 引导人角色定位（七环节自控）</h3>
+<table>
+<tr>
+<th>环节</th>
+<th>你做</th>
+<th>学员做/AI做</th>
+</tr>
+<tr>
+<td>决策</td>
+<td>✅ 流程设计、节奏控制、是否需要调整</td>
+<td>-</td>
+</tr>
+<tr>
+<td>链接客户</td>
+<td>✅ 招生+建群</td>
+<td>-</td>
+</tr>
+<tr>
+<td>情感支持</td>
+<td>✅ 卡住时追问不评判</td>
+<td>学员互帮</td>
+</tr>
+<tr>
+<td>价值定义</td>
+<td>✅ 定价、工作坊定位</td>
+<td>-</td>
+</tr>
+<tr>
+<td>质量标准</td>
+<td>✅ 互审环节把控、追问深度</td>
+<td>-</td>
+</tr>
+<tr>
+<td>风险兜底</td>
+<td>✅ 学员不满意处理</td>
+<td>-</td>
+</tr>
+<tr>
+<td>方向校准</td>
+<td>✅ 巡视时发现跑偏拉回来</td>
+<td>-</td>
+</tr>
+</table>
+<blockquote>其余所有环节——内容准备、AI工具操作指导、时间提醒——未来交给AI追问员。</blockquote>
+<hr>
+<h2>第七部分：附录</h2>
+<h3>7.1 11条金句</h3>
+<table>
+<tr>
+<th>#</th>
+<th>金句</th>
+<th>所属理念</th>
+</tr>
+<tr>
+<td>1</td>
+<td>选圈不选课——追标杆的人会被范式转换清空。</td>
+<td>理念1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>课程优先会丧失主体性，学习得再好也只能是第二梯队。</td>
+<td>理念1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>经验是脚手架，不是牢笼。</td>
+<td>理念2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>追标杆的人会被范式转换清空，追本质的人不会被清空。</td>
+<td>理念2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>半吊子的本质是认不清优势，用努力代偿。</td>
+<td>理念3</td>
+</tr>
+<tr>
+<td>6</td>
+<td>传统手工艺者有自己的价值，但错过了整个工业革命。</td>
+<td>理念4</td>
+</tr>
+<tr>
+<td>7</td>
+<td>执行可以点到为止，判断必须每次更新。</td>
+<td>理念4</td>
+</tr>
+<tr>
+<td>8</td>
+<td>你明明是个卖披萨的，却被当成卖煎饼的。</td>
+<td>理念5</td>
+</tr>
+<tr>
+<td>9</td>
+<td>一人公司唯一有效的反馈是客户是否买单。</td>
+<td>理念5</td>
+</tr>
+<tr>
+<td>10</td>
+<td>垃圾进垃圾出，不做沉淀一年后还是垃圾。</td>
+<td>理念6</td>
+</tr>
+<tr>
+<td>11</td>
+<td>AI没替我思考。它追问，我判断，它归档。</td>
+<td>总纲</td>
+</tr>
+</table>
+<h3>7.2 13份产出物清单</h3>
+<table>
+<tr>
+<th>#</th>
+<th>产出物</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+<tr>
+<td>1</td>
+<td>AI学习范式转型_完整交付文档.md</td>
+<td>文档</td>
+<td>本文档</td>
+</tr>
+<tr>
+<td>2</td>
+<td>六理念卡片_打印版.md</td>
+<td>打印物料</td>
+<td>六张理念卡片，A4双卡裁切</td>
+</tr>
+<tr>
+<td>3</td>
+<td>三问模板_打印版.md</td>
+<td>打印物料</td>
+<td>交付复盘三问模板，A4一页</td>
+</tr>
+<tr>
+<td>4</td>
+<td>六理念自检表_打印版.md</td>
+<td>打印物料</td>
+<td>个人自检表，A4一页</td>
+</tr>
+<tr>
+<td>5</td>
+<td>AI学习范式转型_一天工作坊方案_v1.0.md</td>
+<td>方案</td>
+<td>工作坊完整设计</td>
+</tr>
+<tr>
+<td>6</td>
+<td>AI学习范式转型_工作坊展示PPT.pptx</td>
+<td>演示</td>
+<td>15页投影PPT，深色极简风格</td>
+</tr>
+<tr>
+<td>7</td>
+<td>提示词模板（投屏）</td>
+<td>工具</td>
+<td>实操环节AI提示词</td>
+</tr>
+<tr>
+<td>8</td>
+<td>触达草稿模板</td>
+<td>工具</td>
+<td>群运营触达模板</td>
+</tr>
+<tr>
+<td>9</td>
+<td>六理念总览卡</td>
+<td>视觉</td>
+<td>六理念一览海报</td>
+</tr>
+<tr>
+<td>10</td>
+<td>三方法对比表</td>
+<td>工具</td>
+<td>混沌/梁宁/一堂方法论对照</td>
+</tr>
+<tr>
+<td>11</td>
+<td>失败处理SOP</td>
+<td>流程</td>
+<td>四步失败处理标准流程</td>
+</tr>
+<tr>
+<td>12</td>
+<td>12周陪跑营方案</td>
+<td>方案</td>
+<td>陪跑营完整设计</td>
+</tr>
+<tr>
+<td>13</td>
+<td>自控环节识别表</td>
+<td>工具</td>
+<td>七环节自控/外包识别工具</td>
+</tr>
+</table>
+<h3>7.3 工作坊打印物料</h3>
+<h4>A. 六理念卡片</h4>
+<blockquote>打印建议：A4纸每页打印2张卡片，沿虚线裁切。深色背景建议彩色打印。</blockquote>
+<hr>
+<p><strong>理念1 · 环境优先</strong></p>
+<blockquote>金句：选圈不选课——追标杆的人会被范式转换清空。</blockquote>
+<ul>
+<li>反例：花三个月学完一门AI课，发现工具已经迭代了三版。</li>
+<li>选圈三标准：看产出不看言论 / 看迭代不看粉丝量 / 看客户不看向上社交</li>
+<li>追问：你现在最常泡的AI圈子是哪个？</li>
+</ul>
+<hr>
+<p><strong>理念2 · 自我中心</strong></p>
+<blockquote>金句：经验是脚手架，不是牢笼。</blockquote>
+<ul>
+<li>反例：跟着大佬学了一年，发现自己越来越像大佬——但大佬的定义权在他手上。</li>
+<li>核心操作：追本质（我为什么要用它）而非追标杆（别人怎么做）</li>
+<li>追问：你现在在学的东西，是你真的需要，还是别人都在学？</li>
+</ul>
+<hr>
+<p><strong>理念3 · 端到端闭环</strong></p>
+<blockquote>金句：半吊子的本质是认不清优势，用努力代偿。</blockquote>
+<ul>
+<li>七个自控环节：决策 / 链接客户 / 情感支持 / 价值定义 / 质量标准 / 风险兜底 / 方向校准</li>
+<li>其余交给AI或外包。</li>
+<li>追问：你项目里最不想做但又不得不做的是哪步？</li>
+</ul>
+<hr>
+<p><strong>理念4 · 点到为止</strong></p>
+<blockquote>金句：传统手工艺者有自己的价值，但错过了整个工业革命。</blockquote>
+<ul>
+<li>核心规则：执行可以点到为止，判断必须每次更新。</li>
+<li>四个不能止的领域：元认知 / 批判性思维 / 逻辑能力 / 情绪情感</li>
+<li>追问：你最近学到"知道就行"的东西是什么？</li>
+</ul>
+<hr>
+<p><strong>理念5 · 客户成交</strong></p>
+<blockquote>金句：你明明是个卖披萨的，却被当成卖煎饼的。</blockquote>
+<ul>
+<li>核心规则：一人公司唯一有效的反馈是客户是否买单。粉丝量/同行认可不是反馈，是噪音。</li>
+<li>追问：你上次成交是什么时候？</li>
+</ul>
+<hr>
+<p><strong>理念6 · 判断力沉淀</strong></p>
+<blockquote>金句：垃圾进垃圾出，不做沉淀一年后还是垃圾。</blockquote>
+<ul>
+<li>三问：1. 我做的最重要的判断是什么？ 2. 重做一次我会改什么？ 3. 和上次有关系吗？</li>
+<li>追问：你上次做完一件事后，停下来想过"我哪里判断对了"吗？</li>
+</ul>
+<hr>
+<h4>B. 交付复盘三问模板</h4>
+<blockquote>打印建议：A4纸一页，工作坊复盘环节每人一张。</blockquote>
+<hr>
+<p><strong>交付复盘三问</strong></p>
+<p>交付物：今天的 ____________________</p>
+<p>日期：_______</p>
+<p><strong>1. 今天我做的最重要的一个判断是什么？</strong></p>
+<p>（不是AI做的，是我做的）</p>
+<p><strong>2. 如果重做一次，哪个判断我会改？</strong></p>
+<p><strong>3. 今天之前我不懂、今天之后我懂了的一件事是什么？</strong></p>
+<blockquote>保存这张纸。下次做完任何交付后，花3分钟填一遍。连续填30次后，你会有一叠判断卡片——那就是你的不可替代性。</blockquote>
+<hr>
+<h4>C. 六理念个人自检表</h4>
+<blockquote>打印建议：A4纸一页，工作坊模块2使用。</blockquote>
+<hr>
+<p><strong>六理念个人自检表</strong></p>
+<p>姓名：______________　　项目：______________</p>
+<table>
+<tr>
+<th>理念</th>
+<th>我现在几分（1-5）</th>
+<th>一句话依据</th>
+</tr>
+<tr>
+<td>1. 环境优先</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2. 自我中心</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3. 端到端闭环</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4. 点到为止</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5. 客户成交</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6. 判断力沉淀</td>
+<td></td>
+<td></td>
+</tr>
+</table>
+<p>最弱的一项（≤2分）是：____________</p>
+<p>今天结束后，这一项你希望变成几分？：______</p>
+<p><strong>互审追问</strong>（和身边一个人交换看后）：</p>
+<p>对方追问你的一个问题是：</p>
+<blockquote>这张表是你今天的起点。6个月后再填一次，看看哪项变化最大。</blockquote>
+<hr>
+<p>*这份文档本身就是理念3（端到端闭环）和理念6（判断力沉淀）的一次实践——从四个模糊念头出发，经历AI追问、框架构建、方案设计、到最终交付归档，完整跑通了"交付-追问-沉淀"闭环。*</p>
+
+</body>
+</html>

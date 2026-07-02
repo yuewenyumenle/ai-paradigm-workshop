@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>六理念卡片</title>
+<style>
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    background:#0F0F1A; color:#D0D0D8; font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;
+    font-size:16px; line-height:1.8; max-width:960px; margin:0 auto; padding:20px 24px 60px;
+}
+h1 { font-size:2rem; color:#FF6B4A; margin:32px 0 16px; padding-bottom:8px; border-bottom:2px solid rgba(255,107,74,0.3); }
+h2 { font-size:1.5rem; color:#E8A838; margin:28px 0 12px; }
+h3 { font-size:1.2rem; color:#C8C8D0; margin:20px 0 10px; }
+h4 { font-size:1.05rem; color:#B0B0B8; margin:16px 0 8px; }
+p { margin:10px 0; }
+a { color:#FF6B4A; text-decoration:none; }
+a:hover { text-decoration:underline; }
+strong { color:#E8A838; font-weight:600; }
+blockquote {
+    border-left:4px solid #E8A838; background:rgba(232,168,56,0.06);
+    margin:16px 0; padding:12px 20px; border-radius:0 6px 6px 0;
+    font-style:italic; color:#C8C8D0;
+}
+blockquote p { margin:4px 0; }
+code {
+    background:rgba(255,107,74,0.12); color:#FF6B4A; padding:2px 6px;
+    border-radius:3px; font-size:0.9em; font-family:"Cascadia Code","Fira Code",Consolas,monospace;
+}
+pre {
+    background:#1A1A2E; border:1px solid rgba(255,107,74,0.2); border-radius:6px;
+    padding:16px; overflow-x:auto; margin:12px 0; font-size:0.9em;
+}
+pre code { background:none; color:#C8C8D0; padding:0; }
+table {
+    width:100%; border-collapse:collapse; margin:16px 0; font-size:0.95em;
+}
+th {
+    background:rgba(255,107,74,0.15); color:#E8A838; padding:10px 14px;
+    text-align:left; font-weight:600; border-bottom:2px solid rgba(255,107,74,0.3);
+}
+td {
+    padding:10px 14px; border-bottom:1px solid rgba(255,255,255,0.06);
+}
+tr:hover td { background:rgba(255,107,74,0.04); }
+ul, ol { margin:8px 0 8px 24px; }
+li { margin:4px 0; }
+hr { border:none; border-top:1px solid rgba(255,255,255,0.1); margin:32px 0; }
+
+/* Nav */
+.navbar {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(15,15,26,0.95); backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,107,74,0.2); padding:12px 24px;
+    display:flex; align-items:center; gap:24px; flex-wrap:wrap;
+}
+.navbar .title { color:#FF6B4A; font-weight:700; font-size:1.05rem; white-space:nowrap; }
+.navbar a { color:#C8C8D0; font-size:0.9rem; white-space:nowrap; }
+.navbar a:hover { color:#FF6B4A; text-decoration:none; }
+.navbar-spacer { height:56px; }
+
+/* Breadcrumb */
+.breadcrumb {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(15,15,26,0.95); backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,107,74,0.2); padding:12px 24px;
+    display:flex; align-items:center; gap:8px;
+}
+.breadcrumb a { color:#C8C8D0; font-size:0.9rem; }
+.breadcrumb a:hover { color:#FF6B4A; text-decoration:none; }
+.breadcrumb span { color:#E8A838; font-size:0.9rem; font-weight:600; }
+
+/* Card grid for principles */
+.card-grid {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(420px,1fr));
+    gap:20px; margin:20px 0;
+}
+.card {
+    background:#1A1A2E; border:1px solid rgba(255,107,74,0.15);
+    border-radius:8px; padding:20px;
+}
+.card h3 { color:#FF6B4A; margin-top:0; }
+.card blockquote { margin:12px 0; }
+
+/* Form style for templates */
+.form-field {
+    background:#1A1A2E; border:1px dashed rgba(232,168,56,0.3);
+    border-radius:4px; padding:12px 16px; margin:12px 0; min-height:40px;
+    color:#808088;
+}
+
+/* Back link */
+.back-link {
+    display:inline-block; margin:20px 0; color:#FF6B4A;
+    padding:8px 16px; border:1px solid rgba(255,107,74,0.3);
+    border-radius:4px; font-size:0.9rem;
+}
+.back-link:hover { background:rgba(255,107,74,0.1); text-decoration:none; }
+.bottom-back { text-align:center; margin-top:40px; }
+
+/* Print */
+@media print {
+    .navbar, .breadcrumb, .back-link, .bottom-back { display:none !important; }
+    .navbar-spacer { height:0 !important; }
+    body { background:#fff; color:#000; font-size:12pt; max-width:100%; }
+    h1 { color:#222; border-bottom-color:#666; }
+    h2 { color:#444; }
+    blockquote { border-left-color:#888; background:#f5f5f5; color:#333; }
+    table { border:1px solid #ccc; }
+    th { background:#eee; color:#222; }
+    .card { border:1px solid #ccc; background:#fafafa; }
+    .card h3 { color:#222; }
+}
+
+/* Responsive */
+@media (max-width:768px) {
+    body { padding:12px 16px 40px; font-size:15px; }
+    .card-grid { grid-template-columns:1fr; }
+    .navbar { gap:12px; padding:10px 16px; }
+}
+
+</style>
+</head>
+<body>
+<div class="breadcrumb">
+    <a href="index.html">← 返回主页</a>
+    <span>| 六理念卡片</span>
+</div>
+<div class="navbar-spacer"></div>
+
+<h1>六理念卡片（打印版）</h1>
+<blockquote>打印建议：A4纸每页打印2张卡片，沿虚线裁切。深色背景打印时建议用彩色。</blockquote>
+<hr><div class="card-grid"><div class="card"><h2>理念1 · 环境优先</h2>
+<p><strong>金句</strong>：选圈不选课——追标杆的人会被范式转换清空。</p>
+<p><strong>反例</strong>：花三个月学完一门AI课，发现工具已经迭代了三版。</p>
+<p><strong>选圈三标准</strong>：看产出不看言论 / 看迭代不看粉丝量 / 看客户不看向上社交</p>
+<p><strong>追问</strong>：你现在最常泡的AI圈子是哪个？</p>
+<hr></div>
+<div class="card"><h2>理念2 · 自我中心</h2>
+<p><strong>金句</strong>：经验是脚手架，不是牢笼。</p>
+<p><strong>反例</strong>：跟着大佬学了一年，发现自己越来越像大佬——但大佬的定义权在他手上。</p>
+<p><strong>核心操作</strong>：追本质（我为什么要用它）而非追标杆（别人怎么做）</p>
+<p><strong>追问</strong>：你现在在学的东西，是你真的需要，还是别人都在学？</p>
+<hr></div>
+<div class="card"><h2>理念3 · 端到端闭环</h2>
+<p><strong>金句</strong>：半吊子的本质是认不清优势，用努力代偿。</p>
+<p><strong>七个自控环节</strong>：决策 / 链接客户 / 情感支持 / 价值定义 / 质量标准 / 风险兜底 / 方向校准</p>
+<p><strong>其余交给AI或外包。</strong></p>
+<p><strong>追问</strong>：你项目里最不想做但又不得不做的是哪步？</p>
+<hr></div>
+<div class="card"><h2>理念4 · 点到为止</h2>
+<p><strong>金句</strong>：传统手工艺者有自己的价值，但错过了整个工业革命。</p>
+<p><strong>核心规则</strong>：执行可以点到为止，判断必须每次更新。</p>
+<p><strong>四个不能止的领域</strong>：元认知 / 批判性思维 / 逻辑能力 / 情绪情感</p>
+<p><strong>追问</strong>：你最近学到"知道就行"的东西是什么？</p>
+<hr></div>
+<div class="card"><h2>理念5 · 客户成交</h2>
+<p><strong>金句</strong>：你明明是个卖披萨的，却被当成卖煎饼的。</p>
+<p><strong>核心规则</strong>：一人公司唯一有效的反馈是客户是否买单。粉丝量/同行认可不是反馈，是噪音。</p>
+<p><strong>追问</strong>：你上次成交是什么时候？</p>
+<hr></div>
+<div class="card"><h2>理念6 · 判断力沉淀</h2>
+<p><strong>金句</strong>：垃圾进垃圾出，不做沉淀一年后还是垃圾。</p>
+<p><strong>三问</strong>：</p>
+<ol>
+<li>我做的最重要的判断是什么？</li>
+<li>重做一次我会改什么？</li>
+<li>和上次有关系吗？</li>
+</ol>
+<p><strong>追问</strong>：你上次做完一件事后，停下来想过"我哪里判断对了"吗？</p>
+</div></div>
+<div class="bottom-back"><a class="back-link" href="index.html">← 返回主页</a></div>
+</body>
+</html>
